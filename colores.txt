@@ -1,0 +1,7 @@
+azul:0000FF
+gris:808080
+blanco:FFFFFF
+verde:00FF00
+amarillo:FFFF00
+negro:000000
+rojo:FF0000
