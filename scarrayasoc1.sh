@@ -1,23 +1,43 @@
 #!/bin/bash
+#!/bin/bash
+if [ $# -ne 1 ]; then
+       echo "uso: $0 <fichero_colores>"
+       exit 1
+fi
+fichero=$1
+if [ ! -f "$fichero" ]; then
+       echo "el fichero '$fichero' no existe"
+       exit 1
+fi
 declare -A colores
-for color in "$@"; do
-	read -p "introduce el valor del color $color: " hex
-	colores["$color"]="$hex"
-done
+while IFS=":" read -r color valor; do
+       [ -z "$color" ] && continue
+       colores["$color"]=$valor
+done < "$fichero"
+
 echo "colores guardados:"
 for c in "${!colores[@]}"; do
-	echo "$c -- ${colores[$c]}"
+       echo "$c -- ${colores[$c]}"
 done
-echo "selecciona los colores para la pagina web:"
+echo "selecciona los colores para la pagina web: "
 read -p "color de fondo de la pagina: " fondo_pagina
 read -p "color del parrafo: " fondo_div
 read -p "color del texto: " color_texto
+read -p "pon la ruta de la imagen que quieres poner: " imagen
+if [ ! -f "$imagen" ]; then
+       echo "no existe la foto $foto, podria estar aqui: "
+       exit 1
+fi
+
+cp "$imagen" ./www/
+imagen_html=$(basename "$imagen")
 for c in "$fondo_pagina" "$fondo_div" "$color_texto"; do
-        if [ -z "${colores[$c]}" ]; then
-        echo "error, no has introducido el color '$c'"
-        exit 1
+       if [ -z "${colores[$c]}" ]; then
+       echo "error, no has introducido el color '$c'"
+       exit 1
 fi
 done
+
 ip_local=$(hostname -i | awk '{print $1}')
 nombre="./www/index.html"
 cat > "$nombre" <<EOF
