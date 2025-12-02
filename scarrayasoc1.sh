@@ -6,8 +6,8 @@ fi
 declare -A colores
 echo "has pasado $# colores"
 for color in "$@"; do
-    read -p "introduce el hexadecimal para '$color': " hex
-    colores_hex["$color"]="$hex"
+    read -p "introduce el hexadecimal para $color: " hex
+    colores["$color"]="$hex"
 done
 echo "colores guardados:"
 for c in "${!colores[@]}"; do
