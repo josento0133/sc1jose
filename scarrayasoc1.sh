@@ -1,4 +1,5 @@
 #!/bin/bash
+<<<<<<< HEAD
 #!/bin/bash
 if [ $# -ne 1 ]; then
        echo "uso: $0 <fichero_colores>"
@@ -18,11 +19,27 @@ done < "$fichero"
 echo "colores guardados:"
 for c in "${!colores[@]}"; do
        echo "$c -- ${colores[$c]}"
+=======
+if [[ $# -lt 1 ]]; then
+    echo "uso: $0 color1 [color2 ...]"
+    exit 1
+fi
+declare -A colores
+echo "has pasado $# colores"
+for color in "$@"; do
+    read -p "introduce el hexadecimal para $color: " hex
+    colores["$color"]="$hex"
+done
+echo "colores guardados:"
+for c in "${!colores[@]}"; do
+	echo " - $c"
+>>>>>>> main
 done
 echo "selecciona los colores para la pagina web: "
 read -p "color de fondo de la pagina: " fondo_pagina
 read -p "color del parrafo: " fondo_div
 read -p "color del texto: " color_texto
+<<<<<<< HEAD
 read -p "pon la ruta de la imagen que quieres poner: " imagen
 if [ ! -f "$imagen" ]; then
        echo "no existe la foto $imagen"
@@ -37,6 +54,8 @@ for c in "$fondo_pagina" "$fondo_div" "$color_texto"; do
        exit 1
 fi
 done
+=======
+>>>>>>> main
 
 ip_local=$(hostname -i | awk '{print $1}')
 nombre="./www/index.html"
@@ -74,6 +93,7 @@ cat > "$nombre" <<EOF
                         <li>Color del texto: $color_texto (#${colores[$color_texto]})</li>
 			<img src="$imagen" alt="foto" style="max-width:400px;border-radius:10px;margin-bottom:20px;">
                 </ul>
+		<img src="$imagen_html" width="500" height="500">
         </div>
 </body>
 </html>
