@@ -25,7 +25,7 @@ read -p "color del parrafo: " fondo_div
 read -p "color del texto: " color_texto
 read -p "pon la ruta de la imagen que quieres poner: " imagen
 if [ ! -f "$imagen" ]; then
-       echo "no existe la foto $foto, podria estar aqui: "
+       echo "no existe la foto $imagen"
        exit 1
 fi
 
@@ -72,6 +72,7 @@ cat > "$nombre" <<EOF
                         <li>Fondo de página: $fondo_pagina (#${colores[$fondo_pagina]})</li>
                         <li>Fondo del div: $fondo_div (#${colores[$fondo_div]})</li>
                         <li>Color del texto: $color_texto (#${colores[$color_texto]})</li>
+			<img src="$imagen" alt="foto" style="max-width:400px;border-radius:10px;margin-bottom:20px;">
                 </ul>
         </div>
 </body>
