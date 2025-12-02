@@ -1,23 +1,23 @@
 #!/bin/bash
+if [[ $# -lt 1 ]]; then
+    echo "uso: $0 color1 [color2 ...]"
+    exit 1
+fi
 declare -A colores
+echo "has pasado $# colores"
 for color in "$@"; do
-	read -p "introduce el valor del color $color: " hex
-	colores["$color"]="$hex"
+    read -p "introduce el hexadecimal para '$color': " hex
+    colores_hex["$color"]="$hex"
 done
 echo "colores guardados:"
 for c in "${!colores[@]}"; do
-	echo "$c -- ${colores[$c]}"
+	echo " - $c"
 done
-echo "selecciona los colores para la pagina web:"
+echo "selecciona los colores para la pagina web: "
 read -p "color de fondo de la pagina: " fondo_pagina
 read -p "color del parrafo: " fondo_div
 read -p "color del texto: " color_texto
-for c in "$fondo_pagina" "$fondo_div" "$color_texto"; do
-        if [ -z "${colores[$c]}" ]; then
-        echo "error, no has introducido el color '$c'"
-        exit 1
-fi
-done
+
 ip_local=$(hostname -i | awk '{print $1}')
 nombre="./www/index.html"
 cat > "$nombre" <<EOF
@@ -53,6 +53,7 @@ cat > "$nombre" <<EOF
                         <li>Fondo del div: $fondo_div (#${colores[$fondo_div]})</li>
                         <li>Color del texto: $color_texto (#${colores[$color_texto]})</li>
                 </ul>
+		<img src="$imagen_html" width="500" height="500">
         </div>
 </body>
 </html>
